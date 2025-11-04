@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YouTube to MP3 Converter
 
-## Getting Started
+A Next.js application that allows you to convert YouTube playlist videos to MP3 files using yt-dlp.
 
-First, run the development server:
+## Features
+
+- 🎵 Extract all videos from a YouTube playlist
+- 📥 Download videos as MP3 files with high quality
+- 🐳 Single Docker container deployment
+- 🚀 Built with Next.js 16 and yt-dlp
+
+## Quick Start with Docker
+
+### Build the Docker image:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker build -t y-mp3 .
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Run the container:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+docker run -p 3000:3000 y-mp3
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Access the application:
 
-## Learn More
+Open your browser and navigate to `http://localhost:3000`
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Copy a YouTube playlist URL (e.g., `https://www.youtube.com/playlist?list=...`)
+2. Paste it into the input field
+3. Click "Extract Videos" to fetch all videos from the playlist
+4. Click "Download MP3" on any video to convert and download it
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech Stack
 
-## Deploy on Vercel
+- **Frontend**: Next.js 16, React 19, TailwindCSS 4
+- **Backend**: Node.js 22, Python 3.12
+- **Converter**: yt-dlp (with ffmpeg)
+- **Deployment**: Docker (single container)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Docker Details
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Dockerfile uses:
+- **Base Image**: Python 3.12 slim
+- **Node.js**: Version 22
+- **Tools**: yt-dlp, ffmpeg
+- **Port**: 3000
+
+## Development
+
+To run locally without Docker:
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Make sure Python 3 and yt-dlp are installed:
+```bash
+pip install yt-dlp
+```
+
+3. Install ffmpeg on your system
+
+4. Run the development server:
+```bash
+npm run dev
+```
+
+## Notes
+
+- Downloads are processed server-side and streamed to the client
+- Temporary files are stored in `/tmp` and cleaned up after download
+- The application requires ffmpeg for audio conversion
+- Make sure you have sufficient disk space for temporary file storage
+
+## License
+
+MIT
