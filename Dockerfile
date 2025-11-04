@@ -1,3 +1,6 @@
+# Dockerfile for x86_64 / AMD64 architecture
+# For standard Linux systems
+
 # Start with Python base image
 FROM python:3.12-slim
 

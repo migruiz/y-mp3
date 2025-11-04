@@ -8,20 +8,44 @@ A Next.js application that allows you to convert YouTube playlist videos to MP3 
 - 📥 Download videos as MP3 files with high quality
 - 🐳 Single Docker container deployment
 - 🚀 Built with Next.js 16 and yt-dlp
+- 💻 Support for x86_64/AMD64 and ARM/Raspberry Pi
+
+## Supported Architectures
+
+- **x86_64/AMD64** - Standard Linux servers and desktops (Dockerfile)
+- **ARMv7** - Raspberry Pi 3/4, Zero 2 W (Dockerfile.pi)
 
 ## Quick Start with Docker
 
-### Build the Docker image:
+### For x86_64/AMD64 Systems
 
+Build the Docker image:
 ```bash
 docker build -t y-mp3 .
+# Or use the build script
+./build.sh
 ```
 
-### Run the container:
-
+Run the container:
 ```bash
 docker run -p 3000:3000 y-mp3
 ```
+
+### For Raspberry Pi (ARMv7)
+
+Build the Docker image:
+```bash
+docker build -f Dockerfile.pi -t y-mp3:pi .
+# Or use the build script
+./build.sh pi
+```
+
+Run the container:
+```bash
+docker run -p 3000:3000 y-mp3:pi
+```
+
+**📖 See [RASPBERRY_PI.md](RASPBERRY_PI.md) for detailed Raspberry Pi setup instructions**
 
 ### Access the application:
 
@@ -43,11 +67,18 @@ Open your browser and navigate to `http://localhost:3000`
 
 ## Docker Details
 
-The Dockerfile uses:
+### x86_64/AMD64 (Dockerfile)
 - **Base Image**: Python 3.12 slim
 - **Node.js**: Version 22
-- **Tools**: yt-dlp, ffmpeg
+- **Tools**: yt-dlp (pip), ffmpeg (apt)
 - **Port**: 3000
+
+### Raspberry Pi ARMv7 (Dockerfile.pi)
+- **Base Image**: Python 3.12 slim bullseye
+- **Node.js**: Version 22
+- **Tools**: yt-dlp binary (2025.05.22), ffmpeg static build
+- **Port**: 3000
+- **Build Time**: 20-30 minutes on Pi
 
 ## Development
 
