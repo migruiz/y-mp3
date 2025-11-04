@@ -1,18 +1,15 @@
 import type { NextConfig } from "next";
 
-// NOTE: Removed experimental serverActions config for ARMv7 compatibility.
-// The presence of serverActions experimental settings was triggering a Turbopack
-// build path that relies on native bindings not available for armv7, causing:
-//   Error: `turbo.createProject` is not supported by the wasm bindings.
-// We fall back to the stable webpack production build which works cross-arch.
-// If you need a higher body size limit for actions/endpoints, implement it
-// directly in the API route handlers instead of relying on experimental config.
-
+// Force-disable Turbopack for architectures (like armv7) where wasm bindings
+// don't implement required APIs (turbo.createProject). We rely on the classic
+// webpack build which is stable and works under wasm swc.
+// The 'turbo' flag isn't fully typed yet; we suppress TS check.
 const nextConfig: NextConfig = {
-  // Standalone output for lean Docker image layering
   output: 'standalone',
-  // Future: if arm64 (aarch64) support for Turbopack improves you can re‑enable
-  // experimental features conditionally.
+  experimental: {
+    // @ts-expect-error: disable turbopack explicitly
+    turbo: { enabled: false },
+  },
 };
 
 export default nextConfig;

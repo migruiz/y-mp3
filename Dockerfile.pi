@@ -46,11 +46,7 @@ RUN npm ci
 # Copy the rest of the application source
 COPY . .
 
-# Environment variable to force disabling Turbopack paths on unsupported arch.
-# This avoids the wasm binding error during production build on armv7.
-ENV NEXT_DISABLE_TURBOPACK=1 TURBOPACK=0
 
-# Build Next.js application (webpack fallback)
 RUN npm run build
 
 # Remove development dependencies to shrink final runtime image size.
