@@ -36,19 +36,25 @@ RUN node --version && npm --version && python --version && yt-dlp --version && f
 # Set working directory
 WORKDIR /app
 
-# Copy package files
+# Copy package files first for better layer caching
 COPY package*.json ./
 
-# Install Node.js dependencies
-# Note: This may take longer on Raspberry Pi
-RUN npm ci --only=production
+# Install ALL dependencies (dev + prod) for the build step; Tailwind/TypeScript
+# and other build-time tooling live in devDependencies. We'll prune later.
+RUN npm ci
 
-# Copy application files
+# Copy the rest of the application source
 COPY . .
 
-# Build Next.js application
-# Note: Building on Pi can be slow, consider building on x86 and copying build artifacts
+# Environment variable to force disabling Turbopack paths on unsupported arch.
+# This avoids the wasm binding error during production build on armv7.
+ENV NEXT_DISABLE_TURBOPACK=1 TURBOPACK=0
+
+# Build Next.js application (webpack fallback)
 RUN npm run build
+
+# Remove development dependencies to shrink final runtime image size.
+RUN npm prune --production
 
 # Create directory for temporary downloads
 RUN mkdir -p /tmp
