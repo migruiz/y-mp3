@@ -2,25 +2,12 @@
 
 ## For the Impatient
 
-### x86_64/AMD64 (Linux/Mac/PC)
 ```bash
 # Build
 docker build -t y-mp3 .
 
 # Run
 docker run -p 3000:3000 y-mp3
-
-# Open
-# http://localhost:3000
-```
-
-### Raspberry Pi (ARMv7)
-```bash
-# Build (takes 20-30 minutes!)
-docker build -f Dockerfile.pi -t y-mp3:pi .
-
-# Run
-docker run -p 3000:3000 y-mp3:pi
 
 # Open
 # http://localhost:3000
@@ -69,8 +56,6 @@ docker stop <container-id>
 
 ## Need Help?
 
-- **Raspberry Pi?** See [RASPBERRY_PI.md](RASPBERRY_PI.md) for detailed Pi setup
-- **Architecture info?** See [ARCHITECTURE.md](ARCHITECTURE.md) for platform comparison
-- **Full docs?** See [README.md](README.md) for complete documentation
-- **Detailed setup?** See [SETUP.md](SETUP.md) for step-by-step instructions
-- **Technical details?** See [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) for architecture
+- See `README.md` for full documentation
+- See `SETUP.md` for detailed setup instructions
+- See `PROJECT_OVERVIEW.md` for technical details
